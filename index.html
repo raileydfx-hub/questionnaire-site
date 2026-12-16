@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Votre site immobilier · Qalam Studio</title>
+<meta name="claude:search" content="Petit questionnaire très simple pour une agence immobilière : une question par écran, on touche une réponse, et à la fin on voit le prix approximatif de son site internet, puis on l'envoie sur WhatsApp. Arabe, anglais, français, fond vert sombre. Estimation de devis, simulateur de prix de site web.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@900&family=Instrument+Serif:ital@1&family=Manrope:wght@500;600;700;800&family=Noto+Kufi+Arabic:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0D1A1C;--teal:#134447;--teal2:#2E9E92;--mint:#7FD8CC;--cream:#F3EEE3;--mute:#A3BAB6;--sl:rgba(127,216,204,.2)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--cream)}
+body{font:600 17px/1.5 "Manrope",system-ui,sans-serif;min-height:100vh;overflow-x:clip;background:radial-gradient(800px 500px at 85% -10%,rgba(46,158,146,.25),transparent 70%),radial-gradient(700px 500px at -10% 110%,rgba(19,68,71,.65),transparent 70%),var(--bg);background-attachment:fixed}
+html[dir=rtl] body{font-family:"Noto Kufi Arabic","Manrope",sans-serif}
+button,input{font:inherit;color:inherit}
+.wrap{max-width:600px;margin:0 auto;padding:16px 18px 40px;min-height:100vh;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+.logo{display:flex;align-items:baseline;gap:7px;white-space:nowrap}
+.logo .q{font:italic 25px/1 "Instrument Serif",serif}
+.logo .a{font:900 17px/1 "Archivo",sans-serif;color:var(--mint)}
+.logo .a i{display:inline-block;width:.24em;height:.24em;margin-left:.12em;border-radius:50%;background:var(--cream)}
+.lng{display:flex;gap:3px;padding:3px;border-radius:999px;border:1px solid var(--sl)}
+.lng button{border:0;background:none;padding:8px 12px;border-radius:999px;font-weight:800;font-size:13px;color:var(--mute);cursor:pointer;min-height:38px}
+.lng button[aria-pressed=true]{background:var(--mint);color:#06201D}
+.bar{height:6px;border-radius:6px;background:rgba(127,216,204,.13);overflow:hidden;margin-bottom:22px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal2),var(--mint));border-radius:6px;transition:width .4s ease}
+main{flex:1}
+.scr{animation:in .3s ease}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+h1{margin:10px 0 12px;font-weight:800;font-size:clamp(30px,7vw,42px);line-height:1.15}
+h1 em{font:italic 400 1.08em "Instrument Serif",serif;color:var(--mint)}
+html[dir=rtl] h1 em{font:800 1em "Noto Kufi Arabic",sans-serif;font-style:normal;color:var(--mint)}
+.lead{margin:0 0 22px;color:#D9E2DF;font-weight:500}
+.ticks{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:10px}
+.ticks li{display:flex;gap:12px;align-items:center;font-weight:700}
+.ticks li::before{content:"✓";flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--teal);color:var(--mint);font-weight:800}
+.num{margin:0 0 6px;font-size:14px;color:var(--mint);font-weight:800}
+h2{margin:0 0 8px;font-weight:800;font-size:clamp(25px,6vw,32px);line-height:1.25}
+.help{margin:0 0 20px;color:var(--mute);font-weight:500;font-size:16px}
+.ch{display:grid;gap:12px}
+.ch button{display:flex;align-items:center;gap:14px;width:100%;text-align:start;padding:18px 18px;border-radius:18px;border:2px solid var(--sl);background:rgba(10,21,23,.7);cursor:pointer;transition:border-color .15s,background .15s;min-height:64px}
+.ch button:hover{border-color:rgba(127,216,204,.5)}
+.ch button[aria-pressed=true]{border-color:var(--mint);background:rgba(127,216,204,.12)}
+.ch button:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.ch .ic{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--teal);color:var(--mint)}
+.ch .ic svg{width:26px;height:26px}
+.ch b{display:block;font-weight:800;font-size:18px}
+.ch small{display:block;margin-top:2px;color:var(--mute);font-weight:500;font-size:15px;line-height:1.4}
+.ch .idk{border-style:dashed}
+label.f{display:block;margin:0 0 8px;font-weight:800}
+input[type=text]{width:100%;padding:16px;border-radius:16px;border:2px solid var(--sl);background:rgba(10,21,23,.8);font-size:17px;outline:none;margin-bottom:16px}
+input:focus{border-color:var(--mint)}
+.err{color:#F2A7A0;font-weight:800;margin:-8px 0 14px;display:none}
+.big{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:18px;border:0;border-radius:999px;background:linear-gradient(180deg,#B8F0E6,#6FCFC2);color:#06201D;font-weight:800;font-size:18px;cursor:pointer;text-decoration:none;min-height:60px;box-shadow:0 14px 34px rgba(127,216,204,.22)}
+.big svg{width:24px;height:24px}
+.back{margin-top:18px;border:0;background:none;color:var(--mute);font-weight:800;cursor:pointer;padding:10px 4px;min-height:44px}
+.price{margin:6px 0 18px;padding:24px 20px;border-radius:24px;border:1px solid rgba(127,216,204,.4);background:linear-gradient(160deg,rgba(19,68,71,.75),rgba(8,19,21,.9));text-align:center}
+.price .l{color:var(--mute);font-weight:700}
+.price .v{margin:6px 0 4px;font-weight:800;font-size:clamp(34px,9vw,48px);line-height:1.1;color:var(--cream);direction:ltr;unicode-bidi:isolate}
+.price .m{color:var(--mint);font-weight:800}
+.price .d{margin-top:10px;color:#D9E2DF;font-weight:600}
+.inc{margin:0 0 18px;padding:16px 18px;border-radius:18px;border:1px solid var(--sl);background:rgba(10,21,23,.6)}
+.inc h3{margin:0 0 10px;font-size:16px;font-weight:800;color:var(--mint)}
+.inc ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.inc li{display:flex;justify-content:space-between;gap:12px;font-weight:600;font-size:15.5px}
+.inc li span:last-child{flex:none;color:var(--mute);direction:ltr;unicode-bidi:isolate}
+.note{margin:0 0 20px;color:var(--mute);font-size:14.5px;font-weight:500}
+.ghost{display:block;width:100%;margin-top:10px;padding:14px;border-radius:999px;border:1px solid var(--sl);background:none;font-weight:800;cursor:pointer;min-height:50px}
+.ok{display:none;margin-top:14px;text-align:center;color:var(--mint);font-weight:800}
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,20px);opacity:0;padding:12px 18px;border-radius:999px;background:var(--mint);color:#06201D;font-weight:800;transition:.3s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span class="logo" dir="ltr" aria-label="Qalam Studio"><span class="q">Qalam</span><span class="a">studio<i></i></span></span>
+    <div class="lng" role="group" aria-label="Language"><button type="button" data-l="ar">العربية</button><button type="button" data-l="en">EN</button><button type="button" data-l="fr">FR</button></div>
+  </div>
+  <div class="bar" aria-hidden="true"><i id="pb"></i></div>
+  <main id="app" aria-live="polite"></main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const PHONE="33763526066";
+const L=(fr,ar,en)=>({fr,ar,en});
+const IC={
+ page:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M9 7h6M9 10.5h6M9 14h3"/><circle cx="12" cy="18.3" r=".6" fill="currentColor"/></svg>',
+ site:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="14" rx="2"/><path d="M2.5 8h19M8 21h8M12 18v3"/><path d="M6 11.5h5v4H6zM13.5 11.5H18M13.5 14H17"/></svg>',
+ help:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9.3a2.6 2.6 0 0 1 5 .9c0 1.8-2.5 2.2-2.5 3.8"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg>'
+};
+const UI={
+ h1:L("Combien coûterait <em>votre site ?</em>","كم تكلفة <em>موقعك؟</em>","How much would <em>your website cost?</em>"),
+ lead:L("Répondez à quelques questions très simples. Il suffit de toucher une réponse. À la fin, vous voyez un prix approximatif.","أجب عن بضعة أسئلة بسيطة جدًا. يكفي أن تلمس الإجابة. وفي النهاية ترى سعرًا تقريبيًا.","Answer a few very simple questions. Just tap an answer. At the end, you see an approximate price."),
+ ticks:[L("1 minute","دقيقة واحدة","1 minute"),L("Aucune connaissance nécessaire","لا تحتاج إلى أي خبرة","No knowledge needed"),L("Sans engagement","دون أي التزام","No commitment")],
+ start:L("Commencer","ابدأ","Start"),
+ q:L("Question","السؤال","Question"),of:L("sur","من","of"),
+ back:L("Retour","رجوع","Back"),
+ nameT:L("Dernière chose : votre nom","آخر شيء: اسمك","Last thing: your name"),
+ nameH:L("Pour savoir à qui nous répondons.","لنعرف لمن نرد.","So we know who we're replying to."),
+ name:L("Votre nom","اسمك","Your name"),agency:L("Nom de votre agence (facultatif)","اسم مكتبك (اختياري)","Your agency's name (optional)"),
+ nameErr:L("Merci d'écrire votre nom.","يرجى كتابة اسمك.","Please write your name."),
+ see:L("Voir mon prix","عرض السعر","See my price"),
+ resT:L("Votre estimation","السعر التقريبي","Your estimate"),
+ about:L("Environ","حوالي","About"),
+ once:L("à payer une seule fois","يُدفع مرة واحدة","paid once"),
+ month:L("puis {m} € par mois pour l'entretien","ثم {m} € شهريًا للصيانة","then €{m} per month for upkeep"),
+ ready:L("Prêt en {d} environ","جاهز خلال {d} تقريبًا","Ready in about {d}"),
+ wk:L("{a} à {b} semaines","{a} إلى {b} أسابيع","{a} to {b} weeks"),
+ incT:L("Ce que comprend le prix","ما يشمله السعر","What the price includes"),
+ always:L("Toujours inclus : adapté au téléphone, bouton WhatsApp, mise en ligne.","مشمول دائمًا: مناسب للجوال، زر واتساب، النشر على الإنترنت.","Always included: mobile-friendly, WhatsApp button, going live."),
+ note:L("Prix indicatif en euros. Le prix exact est confirmé avec vous, gratuitement et sans engagement. Le nom du site (l'adresse www) est payé à part, à prix coûtant.","سعر تقريبي باليورو. يُؤكَّد السعر النهائي معك مجانًا ودون التزام. اسم الموقع (عنوان www) يُدفع بشكل منفصل بسعر التكلفة.","Indicative price in euros. The exact price is confirmed with you, free and with no commitment. The site name (the www address) is paid separately, at cost."),
+ send:L("Envoyer sur WhatsApp","أرسل عبر واتساب","Send on WhatsApp"),
+ sendH:L("WhatsApp s'ouvre avec vos réponses déjà écrites. Appuyez simplement sur « Envoyer ».","سيُفتح واتساب وإجاباتك مكتوبة. فقط اضغط « إرسال ».","WhatsApp opens with your answers already written. Just tap “Send”."),
+ copy:L("Copier mes réponses","نسخ إجاباتي","Copy my answers"),copied:L("Copié","تم النسخ","Copied"),
+ thanks:L("Merci ! Nous vous répondons très vite sur WhatsApp.","شكرًا! سنرد عليك قريبًا عبر واتساب.","Thank you! We'll reply very soon on WhatsApp."),
+ redo:L("Recommencer","إعادة من البداية","Start again"),
+ mHead:L("Bonjour Qalam Studio, voici mes réponses pour mon site :","مرحبًا قلم ستوديو، هذه إجاباتي لموقعي:","Hello Qalam Studio, here are my answers for my website:"),
+ mName:L("Nom","الاسم","Name"),mAg:L("Agence","المكتب","Agency"),mEst:L("Estimation affichée","السعر التقريبي المعروض","Estimate shown"),
+ idk:L("Je ne sais pas, conseillez-moi","لا أعرف، انصحوني","I don't know, advise me")
+};
+/* p = prix ajouté ; d = jours ajoutés ; m = mensuel */
+const Q=[
+ {id:"type",t:L("Que voulez-vous ?","ماذا تريد؟","What do you want?"),h:L("Les deux marchent très bien sur téléphone.","كلاهما يعمل بشكل ممتاز على الجوال.","Both work great on phones."),o:[
+  {ic:"page",l:L("Une page simple","صفحة واحدة بسيطة","One simple page"),s:L("Une seule page qui présente vos biens, avec un bouton pour vous écrire sur WhatsApp.","صفحة واحدة تعرض عقاراتك، مع زر للتواصل معك عبر واتساب.","A single page showing your properties, with a button to message you on WhatsApp."),p:290,d:3},
+  {ic:"site",l:L("Un vrai site","موقع متكامل","A real website"),s:L("Plusieurs pages : accueil, vos biens, une page pour chaque bien, contact.","عدة صفحات: الرئيسية، عقاراتك، صفحة لكل عقار، التواصل.","Several pages: home, your properties, a page for each one, contact."),p:790,d:7},
+  {ic:"help",idk:1,l:L("Je ne sais pas, conseillez-moi","لا أعرف، انصحوني","I don't know, advise me"),s:L("On vous montre le prix de la page simple, et on vous conseille ensuite.","نعرض لك سعر الصفحة البسيطة، ثم ننصحك.","We'll show the simple page price, then advise you."),p:290,d:3}]},
+ {id:"count",t:L("Combien de biens voulez-vous montrer ?","كم عقارًا تريد أن تعرض؟","How many properties do you want to show?"),h:L("Appartements, villas, terrains… à peu près.","شقق، فلل، أراضٍ… بشكل تقريبي.","Apartments, villas, land… roughly."),o:[
+  {l:L("Un seul","واحد فقط","Just one"),p:0,d:0},{l:L("2 à 5","من ٢ إلى ٥","2 to 5"),p:79,d:0},{l:L("6 à 20","من ٦ إلى ٢٠","6 to 20"),p:149,d:1},{l:L("Plus de 20","أكثر من ٢٠","More than 20"),p:249,d:2}]},
+ {id:"langs",t:L("En quelles langues ?","بأي لغات؟","In which languages?"),h:L("La langue de vos clients.","لغة عملائك.","Your clients' language."),o:[
+  {l:L("Arabe seulement","العربية فقط","Arabic only"),p:0,d:0},{l:L("Arabe et anglais","العربية والإنجليزية","Arabic and English"),p:59,d:1},{l:L("Arabe, anglais et français","العربية والإنجليزية والفرنسية","Arabic, English and French"),p:119,d:1}]},
+ {id:"photos",t:L("Avez-vous des photos de vos biens ?","هل لديك صور لعقاراتك؟","Do you have photos of your properties?"),o:[
+  {l:L("Oui, de belles photos","نعم، صور جميلة","Yes, good photos"),p:0,d:0},{l:L("Oui, mais pas très belles","نعم، لكنها ليست جميلة جدًا","Yes, but not very good"),s:L("On les retouche pour vous.","نحسّنها لك.","We'll touch them up for you."),p:39,d:0},{l:L("Non, pas encore","لا، ليس بعد","No, not yet"),s:L("On en parle ensemble.","نتحدث عن ذلك معًا.","We'll talk about it together."),p:0,d:0}]},
+ {id:"texts",t:L("Qui écrit les textes du site ?","من يكتب نصوص الموقع؟","Who writes the website text?"),h:L("Les phrases qui présentent votre agence et vos biens.","الجمل التي تعرّف بمكتبك وعقاراتك.","The sentences that present your agency and properties."),o:[
+  {l:L("Vous, écrivez-les pour moi","أنتم، اكتبوها لي","You, write them for me"),p:79,d:1},{l:L("Moi, je vous les donne","أنا، سأرسلها لكم","Me, I'll send them"),p:0,d:0}]},
+ {id:"logo",t:L("Avez-vous un logo ?","هل لديك شعار؟","Do you have a logo?"),o:[
+  {l:L("Oui","نعم","Yes"),p:0,d:0},{l:L("Non, créez-le pour moi","لا، صمّموه لي","No, create it for me"),s:L("Logo et couleurs de votre agence.","شعار وألوان مكتبك.","Your agency's logo and colours."),p:129,d:2},{l:L("Non, ce n'est pas nécessaire","لا، ليس ضروريًا","No, not needed"),p:0,d:0}]},
+ {id:"videos",t:L("Voulez-vous aussi des vidéos ?","هل تريد فيديوهات أيضًا؟","Do you also want videos?"),h:L("Des vidéos courtes de vos biens, pour Snapchat, Instagram et TikTok.","فيديوهات قصيرة لعقاراتك، لسناب شات وإنستغرام وتيك توك.","Short videos of your properties for Snapchat, Instagram and TikTok."),o:[
+  {l:L("Non, merci","لا، شكرًا","No, thanks"),p:0,d:0},{l:L("Oui, 3 vidéos","نعم، ٣ فيديوهات","Yes, 3 videos"),p:159,d:0},{l:L("Oui, 5 vidéos","نعم، ٥ فيديوهات","Yes, 5 videos"),p:249,d:0}]},
+ {id:"care",t:L("On s'occupe du site chaque mois ?","هل نهتم بالموقع كل شهر؟","Shall we look after the site every month?"),h:L("Le site reste en ligne, on ajoute vos nouveaux biens et on fait les petites modifications.","يبقى الموقع يعمل، ونضيف عقاراتك الجديدة ونجري التعديلات الصغيرة.","The site stays online, we add your new properties and make small changes."),o:[
+  {l:L("Oui, occupez-vous-en","نعم، اهتموا به","Yes, look after it"),p:0,d:0,m:19},{l:L("Non, je m'en occupe","لا، سأهتم به بنفسي","No, I'll handle it"),p:0,d:0}]}
+];
+const IN={
+ count:L("Vos biens : {x}","عقاراتك: {x}","Your properties: {x}"),
+ langs:L("Langues : {x}","اللغات: {x}","Languages: {x}"),
+ photos:L("Retouche de vos photos","تحسين صورك","Touching up your photos"),
+ texts:L("Écriture des textes","كتابة النصوص","Writing the text"),
+ logo:L("Création de votre logo","تصميم شعارك","Creating your logo"),
+ videos:L("Vidéos pour les réseaux : {x}","فيديوهات لمواقع التواصل: {x}","Social media videos: {x}"),
+ care:L("Entretien chaque mois","الصيانة كل شهر","Monthly upkeep")};
+const LANGS=["ar","en","fr"];let lang="fr";
+let A={},step=-1,who={n:"",a:""};
+try{const s=JSON.parse(localStorage.getItem("qs_immo_simple")||"null");if(s){A=s.A||{};who=s.who||who;if(s.lang)lang=s.lang}}catch(e){}
+const save=()=>{try{localStorage.setItem("qs_immo_simple",JSON.stringify({A,who,lang}))}catch(e){}};
+const tx=o=>o[lang]||o.fr,$=s=>document.querySelector(s),app=$("#app");
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>new Intl.NumberFormat(lang==="ar"?"ar-SA-u-nu-latn":lang==="en"?"en-GB":"fr-FR").format(n)+" €";
+const fmtR=(a,b)=>lang==="en"?`€${a.toLocaleString("en-GB")} – €${b.toLocaleString("en-GB")}`:`${fmt(a).replace(" €","")} – ${fmt(b)}`;
+const N=Q.length+1;
+function bar(){$("#pb").style.width=(step<0?0:Math.min(100,(step+1)/(N+1)*100))+"%"}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),1600)}
+function setLang(l){lang=l;document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";document.querySelectorAll(".lng button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===l));save();render()}
+function backBtn(){return `<button type="button" class="back" id="bk">${lang==="ar"?"→":"←"} ${esc(tx(UI.back))}</button>`}
+function render(){bar();
+ if(step<0){app.innerHTML=`<section class="scr"><h1>${tx(UI.h1)}</h1><p class="lead">${esc(tx(UI.lead))}</p><ul class="ticks">${UI.ticks.map(t=>`<li>${esc(tx(t))}</li>`).join("")}</ul><button type="button" class="big" id="go">${esc(tx(UI.start))}</button></section>`;$("#go").onclick=()=>{step=0;render()};return}
+ if(step<Q.length){const q=Q[step];
+  app.innerHTML=`<section class="scr"><p class="num">${esc(tx(UI.q))} ${step+1} ${esc(tx(UI.of))} ${N}</p><h2>${esc(tx(q.t))}</h2>${q.h?`<p class="help">${esc(tx(q.h))}</p>`:""}<div class="ch">${q.o.map((o,i)=>`<button type="button" data-i="${i}" aria-pressed="${A[q.id]===i}"${o.idk?' class="idk"':""}>${o.ic?`<span class="ic" aria-hidden="true">${IC[o.ic]}</span>`:""}<span><b>${esc(tx(o.l))}</b>${o.s?`<small>${esc(tx(o.s))}</small>`:""}</span></button>`).join("")}</div>${backBtn()}</section>`;
+  app.querySelectorAll(".ch button").forEach(b=>b.onclick=()=>{A[q.id]=+b.dataset.i;save();app.querySelectorAll(".ch button").forEach(x=>x.setAttribute("aria-pressed",x===b));setTimeout(()=>{step++;render();scrollTo({top:0})},220)});
+  $("#bk").onclick=()=>{step--;render()};return}
+ if(step===Q.length){
+  app.innerHTML=`<section class="scr"><p class="num">${esc(tx(UI.q))} ${N} ${esc(tx(UI.of))} ${N}</p><h2>${esc(tx(UI.nameT))}</h2><p class="help">${esc(tx(UI.nameH))}</p><label class="f" for="nm">${esc(tx(UI.name))}</label><input type="text" id="nm" autocomplete="name" value="${esc(who.n)}"><p class="err" id="er">${esc(tx(UI.nameErr))}</p><label class="f" for="ag">${esc(tx(UI.agency))}</label><input type="text" id="ag" autocomplete="organization" value="${esc(who.a)}"><button type="button" class="big" id="sv">${esc(tx(UI.see))}</button>${backBtn()}</section>`;
+  const nm=$("#nm"),ag=$("#ag");const up=()=>{who={n:nm.value.trim().slice(0,80),a:ag.value.trim().slice(0,80)};save()};nm.oninput=up;ag.oninput=up;
+  const go=()=>{up();if(!who.n){$("#er").style.display="block";nm.focus();return}step++;render();scrollTo({top:0})};
+  $("#sv").onclick=go;[nm,ag].forEach(i=>i.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();go()}});
+  $("#bk").onclick=()=>{up();step--;render()};return}
+ result()}
+function calc(){let p=0,d=0,m=0;const lines=[];
+ Q.forEach(q=>{const o=q.o[A[q.id]];if(!o)return;p+=o.p||0;d+=o.d||0;if(o.m)m+=o.m;
+  if(q.id==="type")lines.push(tx(o.idk?q.o[0].l:o.l));
+  else if((o.p||o.m)&&IN[q.id]){const v=tx(o.l).replace(/^(Oui, |نعم، |Yes, )/,"");lines.push(tx(IN[q.id]).replace("{x}",v))}
+  else if(q.id==="count")lines.push(tx(IN.count).replace("{x}",tx(o.l)))});
+ const lo=Math.round(p/10)*10,hi=Math.round(p*1.2/10)*10;
+ const w=Math.max(1,Math.ceil(d/5));return{lo,hi,m,lines,w}}
+function result(){const r=calc();const dl=tx(UI.wk).replace("{a}",r.w).replace("{b}",r.w+1);
+ app.innerHTML=`<section class="scr"><h2>${esc(tx(UI.resT))}</h2>
+ <div class="price"><div class="l">${esc(tx(UI.about))}</div><div class="v">${esc(fmtR(r.lo,r.hi))}</div><div class="l">${esc(tx(UI.once))}</div>${r.m?`<div class="m">${esc(tx(UI.month).replace("{m}",r.m))}</div>`:""}<div class="d">${esc(tx(UI.ready).replace("{d}",dl))}</div></div>
+ <div class="inc"><h3>${esc(tx(UI.incT))}</h3><ul>${r.lines.map(l=>`<li><span>✓ ${esc(l)}</span></li>`).join("")}</ul><p class="note" style="margin:12px 0 0">${esc(tx(UI.always))}</p></div>
+ <p class="note">${esc(tx(UI.note))}</p>
+ <p class="help" style="text-align:center">${esc(tx(UI.sendH))}</p>
+ <a class="big" id="wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.6 20.4l1.2-4.1A8.6 8.6 0 1 1 8 19.3z"/><path d="M9 8.6c0 3.2 2.9 6.2 6.2 6.4l1.2-1.4-2-1-1 .8a5 5 0 0 1-2.4-2.4l.8-1-1-2z" fill="currentColor" stroke-width="1"/></svg>${esc(tx(UI.send))}</a>
+ <button type="button" class="ghost" id="cp">${esc(tx(UI.copy))}</button><p class="ok" id="ok">${esc(tx(UI.thanks))}</p>${backBtn()}
+ <button type="button" class="back" id="rd" style="display:block">↺ ${esc(tx(UI.redo))}</button></section>`;
+ const msg=message(r,dl);$("#wa").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg);
+ $("#wa").addEventListener("click",()=>{$("#ok").style.display="block"});
+ $("#cp").onclick=async()=>{try{await navigator.clipboard.writeText(msg);toast(tx(UI.copied))}catch(e){toast(tx(UI.copied).replace(/.*/,"—"))}};
+ $("#bk").onclick=()=>{step--;render()};$("#rd").onclick=()=>{A={};step=-1;save();render()}}
+function message(r,dl){const o=[tx(UI.mHead),"",`${tx(UI.mName)} : ${who.n}`];if(who.a)o.push(`${tx(UI.mAg)} : ${who.a}`);o.push("");
+ Q.forEach(q=>{const x=q.o[A[q.id]];if(x)o.push(`• ${tx(q.t)} ${tx(x.l)}`)});
+ o.push("",`${tx(UI.mEst)} : ${fmtR(r.lo,r.hi)}${r.m?" + "+r.m+" €/"+(lang==="ar"?"شهر":lang==="en"?"month":"mois"):""} · ${dl}`,"","[QS-SITE-IMMO · "+lang.toUpperCase()+"]");return o.join("\n")}
+document.querySelectorAll(".lng button").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+setLang(lang);
+}
+</script>
+</body>
+</html>
